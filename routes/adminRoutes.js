@@ -6,24 +6,24 @@ const Admin = require("../models/Admin.js") ;
 const router = express();
 router.use(express.json());
 
-// ✅ Admin Register (for first-time setup only)
-router.post("/register", async (req, res) => {
-    console.log(req.body);
+// // ✅ Admin Register (for first-time setup only)
+// router.post("/register", async (req, res) => {
+//     console.log(req.body);
     
-  try {
-    const { email, password } = req.body;
-    const hashedPassword = await bcrypt.hash(password, 10);
+//   try {
+//     const { email, password } = req.body;
+//     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const newAdmin = new Admin({ email, password: hashedPassword });
-    await newAdmin.save();
+//     const newAdmin = new Admin({ email, password: hashedPassword });
+//     await newAdmin.save();
 
-    res.status(201).json({ message: "Admin created successfully" });
-  } catch (err) {
-    console.log(err);
+//     res.status(201).json({ message: "Admin created successfully" });
+//   } catch (err) {
+//     console.log(err);
     
-    res.status(500).json({ error: err.message });
-  }
-});
+//     res.status(500).json({ error: err.message });
+//   }
+// });
 
 // ✅ Admin Login
 router.post("/login", async (req, res) => {

@@ -1,8 +1,9 @@
 const mongoose = require("mongoose");
+const dotenv = require("dotenv");
 
 const connect = async () => {
   try {
-    const uri = "mongodb+srv://manpreetdev100x:Manpreet1@cluster0.qu69nhl.mongodb.net/?appName=Cluster0";
+    const uri = process.env.DATABSE;
 
 
     await mongoose.connect(uri, {

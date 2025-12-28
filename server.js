@@ -7,6 +7,8 @@ const Post = require("./models/Performacesheet"); // Your Post model
 const adminroute = require("./routes/adminRoutes")
 const multer = require("multer");
 const cloudinary = require("./config/cloudinary");
+const fs = require("fs");
+
 
 
 const upload = multer({ dest: "uploads/" });
@@ -15,35 +17,36 @@ app.use(cors());
 app.use(express.json());
 connectdb();
 app.get("/", (req, res) => {
-    res.send("hello hi");
+  res.send("hello hi");
 })
 
-app.use("/api/admin",adminroute)
+app.use("/api/admin", adminroute)
 
-app.post("/api/blogs",upload.single("image"),async(req,res)=>{
-    console.log(req.body);
-     console.log(req.file.path);
-    
-    const { title, description } = req.body;
-    try {
+app.post("/api/blogs", upload.single("image"), async (req, res) => {
+  
 
-      const result = await cloudinary.uploader.upload(req.file.path);
-      image= result.secure_url
+  const { title, description } = req.body;
+  try {
 
-        const newBlog = new Blog({ title, description, image });
+    const result = await cloudinary.uploader.upload(req.file.path);
+    image = result.secure_url
+
+    const newBlog = new Blog({ title, description, image });
     await newBlog.save();
+    //     // ✅ Delete local file
+    // fs.unlinkSync(req.file.path);
     res.status(201).json({ message: "Blog created successfully", blog: newBlog })
-    } catch (error) {
-      console.log(error);
-      
-        res.status(500).json({ error: error.message });
-    }
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({ error: error.message });
+  }
 })
 
 // Get All Blogs
 app.get("/api/blogs", async (req, res) => {
   try {
-    const blogs = await Blog.find().sort({ createdAt: -1 });
+    const blogs = await Blog.find();
     res.json(blogs);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -65,6 +68,8 @@ app.get("/api/blogs/:id", async (req, res) => {
 
 // Delete Blog
 app.delete("/api/blogs/:id", async (req, res) => {
+ 
+
   try {
     await Blog.findByIdAndDelete(req.params.id);
     res.json({ message: "Blog deleted successfully" });
@@ -79,8 +84,7 @@ app.delete("/api/blogs/:id", async (req, res) => {
 
 app.post("/api/posts", upload.single("image"), async (req, res) => {
   try {
-    console.log(req.body);
-    console.log(req.file.path);
+    
 
     const { category } = req.body;
 
@@ -109,6 +113,8 @@ app.post("/api/posts", upload.single("image"), async (req, res) => {
 app.get("/api/posts", async (req, res) => {
   try {
     const posts = await Post.find().sort({ createdAt: -1 });
+    
+
     res.json(posts);
   } catch (error) {
     res.status(500).json({ error: error.message });
